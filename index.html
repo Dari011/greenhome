@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зелёный дом — каталог растений</title>
+    
+    <style>
+        /* Сброс всех стилей */
+        * {
+            box-sizing: border-box; 
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f9f4;
+            color: #333;
+            padding-top: 50px;
+        }
+
+        /* Фиксированное меню */
+        .navbar {
+            overflow: hidden;
+            background-color: #5bcc7b;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000; 
+        }
+
+        .navbar a {
+            float: left;
+            display: block;
+            color: #f2f2f2;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 17px;
+        }
+
+        .navbar a:hover {
+            background-color: #5bcc7b;
+        }
+
+        /* CSS Grid */
+        .gr_header { grid-area: header; background: #5bcc7b; padding: 20px; text-align: center; }
+        .gr_footer { grid-area: footer; background: #5bcc7b; color: white; padding: 20px; text-align: center; }
+        .gr_main   { grid-area: main;   background: #ffffff; padding: 20px; }
+        .gr_left   { grid-area: left;   background: #e8f5e9; padding: 20px; }
+        .gr_right  { grid-area: right;  background: #e8f5e9; padding: 20px; }
+
+        .container {
+            display: grid;
+            min-height: 90vh; 
+            
+            grid-template-areas:
+                "header header header"
+                "left main right"
+                "footer footer footer";
+            
+            grid-template-columns: 200px 1fr 200px;
+            grid-template-rows: auto 1fr auto; 
+            gap: 10px;
+            margin: 10px;
+        }
+
+        /* Flexbox для карточек растений */
+        .plants-showcase {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+        }
+
+        .plant-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            width: 300px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .plant-card:hover {
+            background-color: #f0f0f0; 
+            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+            transform: translateY(-5px); 
+            transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s;
+        }
+
+        .plant-card h3 {
+            color: #3ab770;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #d35400;
+        }
+
+        /* Адаптивность */
+        @media screen and (max-width: 768px) {
+            .container {
+                grid-template-areas:
+                    "header"
+                    "main"
+                    "left"
+                    "right"
+                    "footer";
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+            
+            .gr_left, .gr_right {
+                border-bottom: 1px solid #ccc;
+            }
+        }
+
+        .sticky-content {
+            position: sticky; 
+            top: 70px; 
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="navbar">
+        <a href="#home">Главная</a>
+        <a href="#plants">Растения</a>
+        <a href="#contacts">Контакты</a>
+    </div>
+
+    <div class="container">
+        
+        <header class="gr_header" id="home">
+            <h1>Зелёный дом</h1>
+            <p>Магазин комнатных растений</p>
+        </header>
+
+        <aside class="gr_left">
+            <div class="sticky-content">
+            <h3>Советы по уходу:</h3>
+            <p>1.Поливайте растения водой комнатной температуры
+                2.Защищайте растения от чрезмерного воздействия прямых солнечных лучей     
+                3.Используйте удобрения по мере необходимости, следуя инструкции</p>
+                4.При пересадке учитывайте особенности каждого растения отдельно
+            </div>
+        </aside>
+
+        <aside class="gr_right" id="contacts">
+            <div class="sticky-content">
+                <h3>Контакты</h3>
+                <p>Телефон: +7 (905) 228-52-67</p>
+                <br>
+                <p>Адрес: г. Москва, пр-кт Ленина, д.109, кв.55 </p>
+                <br>
+                <p>Время работы: 09:00 - 21:00</p>
+                <br>
+                <p>Наша группа ВКонтакте: 
+                 Магазин комнатных растений "Зеленый дом"</p>
+            </div>
+        </aside>
+
+        <main class="gr_main" id="plants">
+            <h2>Наши растения</h2>
+            <p>Выберите зелёного друга для дома:</p>
+            <br>
+            
+            <div class="plants-showcase">
+    
+                <div class="plant-card">
+                    <h3>Монстера</h3>
+                    <p>Увлажняет, очищает и ионизирует воздух. Впитывает вредные вещества из воздуха</p>
+                    <p class="price">1500 руб.</p>
+                </div>
+
+                <div class="plant-card">
+                    <h3>Фикус Бенджамина</h3>
+                    <p>Работает без устали, день и ночь очищая воздух от пыли, аллергенов и токсинов</p>
+                    <p class="price">1200 руб.</p>
+                </div>
+
+                <div class="plant-card">
+                    <h3>Сансевиерия</h3>
+                    <p>Это растение легко выращивать в домашних условиях, так как оно не требует особого ухода и хорошо переносит засуху и тень</p>
+                    <p class="price">800 руб.</p>
+                </div>
+
+                <div class="plant-card">
+                    <h3>Замиокулькас</h3>
+                    <p>Активно поглощает углекислый газ и выделяет кислород, создавая ощущение свежести. Очень неприхотлив в уходе</p>
+                    <p class="price">2000 руб.</p>
+                </div>
+
+                <div class="plant-card">
+                    <h3>Хлорофитум</h3>
+                    <p>Способен поглощать пыль, токсины и даже неприятные запахи.  Не боится ни сухого воздуха, ни перепадов температуры</p>
+                    <p class="price">500 руб.</p>
+                </div>
+
+                <div class="plant-card">
+                    <h3>Спатифиллум</h3>
+                    <p>Крупный цветок с блестящими листьями, втягивающими в себя вредные вещества (бензол, формальдегид)</p>
+                    <p class="price">1100 руб.</p>
+                </div>
+
+                <div class="plant-card">
+                    <h3>Алоэ вера</h3>
+                    <p>Активно поглощает углекислый газ, формальдегид и другие невидимые "гадости". А его сок обладает удивительными восстанавливающими свойствами</p>
+                    <p class="price">700 руб.</p>
+                </div>
+
+                <div class="plant-card">
+                    <h3>Пеларгония</h3>
+                    <p>Цветет почти круглый год при правильном уходе, при этом не требует сложного ухода. Очищает воздух и отпугивает комаров</p>
+                    <p class="price">600 руб.</p>
+                </div>
+
+                <div class="plant-card">
+                    <h3>Фиалка</h3>
+                    <p> Растение не имеет сильного запаха, что может быть преимуществом для людей, склонных к аллергическим реакциям, а также для детей и животных</p>
+                    <p class="price">450 руб.</p>
+                </div>
+
+                <div class="plant-card">
+                    <h3>Драцена Маргината</h3>
+                    <p>Драцена маргината помогает очищать воздух от формальдегида, трихлорэтилена и ксилола, увлажняет воздух</p>
+                    <p class="price">1800 руб.</p>
+                </div>
+
+                <div class="plant-card">
+                    <h3>Кактус</h3>
+                    <p>Есть мнение, что кактусы улучшают мозговую деятельность. Минимальный уход, не привередлив</p>
+                    <p class="price">350 руб.</p>
+                </div>
+                
+                <div class="plant-card">
+                    <h3>Папоротник Нефролепис</h3>
+                    <p>Папоротник привлекает денежную удачу, отпугивает даже нечистую силу в доме</p>
+                    <p class="price">950 руб.</p>
+                </div>
+            </div>
+   
+        </main>
+
+        <footer class="gr_footer">
+            <p>Магазин "Зелёный дом"</p>
+        </footer>
+    </div>
+
+</body>
+</html>
